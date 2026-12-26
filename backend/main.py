@@ -2,6 +2,7 @@ from flask import Flask, request
 import pickle
 from flask_cors import CORS, cross_origin
 import pandas as pd
+import os
 import requests
 
 app = Flask(__name__)
@@ -12,7 +13,8 @@ movies = pd.read_pickle("./movie_list.pkl")
 similarity = pd.read_pickle("./movie_list.pkl")
 
 def fetch_poster(movie_id):
-    url = "https://api.themoviedb.org/3/movie/{}?api_key=REMOVED_SECRET&language=en-US".format(movie_id)
+    # Set TMDB_API_KEY in your environment before running the server.
+    url = "https://api.themoviedb.org/3/movie/{}?api_key={}&language=en-US".format(movie_id, os.environ["TMDB_API_KEY"])
     data = requests.get(url)
     data = data.json()
     poster_path = data['poster_path']
