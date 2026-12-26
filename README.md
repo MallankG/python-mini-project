@@ -24,6 +24,7 @@ git checkout master
 # backend
 cd backend
 pip install flask flask-cors pandas scikit-learn requests
+export TMDB_API_KEY=...     # your own key from themoviedb.org
 flask --app main run        # serves on http://localhost:5000
 
 # frontend (in a second terminal)
@@ -36,7 +37,6 @@ Known gaps in the current code:
 
 - `main.py` loads `movie_list.pkl`, which is not in the repo, and `recommend.py` does not save it yet. Save the `new` table and the `similarity` matrix with `pickle` first.
 - `main.py` loads `movie_list.pkl` twice, once as the movie list and once as the similarity matrix. The second one should be a separate similarity file.
-- The TMDB API key should be read from an environment variable rather than kept in the code.
 
 ## Why
 
